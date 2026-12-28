@@ -33,6 +33,7 @@ npm run lint
 - `/` — home (all sections)
 - `/case-studies/` — overview: benefits matrix, what was added and who benefits, per project
 - `/projects/<slug>/` — full case studies (at a glance + 10 sections)
+- `/projects/passivation-tank-cell/` — interactive 3D concept (three.js, loaded only on this page)
 - `/resume/` — printable web resume
 
 ## SEO built in
@@ -78,6 +79,12 @@ All text content lives in `src/data/` — edit there, not in components.
 
 Only publish screens you have permission to share.
 
+## Updating the 3D tank cell
+
+The model is `public/projects/passivation-tank-cell/cell.json`, built from the 3D design's mesh by
+`design/passivation-cell/build-model.mjs`. The robot's motion is in `src/components/projects/tank-cell/cycle.ts`.
+After changing either, re-shoot `poster.webp` from the viewer.
+
 ## Content rules followed
 
 - No client names, costs, production numbers, savings percentages, testimonials, logos, certifications or awards.
@@ -87,7 +94,7 @@ Only publish screens you have permission to share.
 
 ## Performance & accessibility notes
 
-- Fully static HTML; no images or video to download; fonts self-hosted via `next/font`.
+- Fully static HTML; the only image is the 3D concept's poster; fonts self-hosted via `next/font`.
 - Continuous animations are CSS transforms/opacity, paused automatically when their section is off-screen.
 - Live demo values (hero, SCADA room) only tick while visible.
 - `prefers-reduced-motion` disables packets, auto-play, sweeps and live ticking.

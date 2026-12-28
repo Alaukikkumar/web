@@ -1,5 +1,6 @@
 import { ProjectFilterList } from "@/components/projects/ProjectFilterList";
 import { ProjectPanel } from "@/components/projects/ProjectPanel";
+import { TankCellPanel } from "@/components/projects/tank-cell/TankCellPanel";
 import { DataLine } from "@/components/signature/DataLine";
 import { ButtonLink, SectionHeading } from "@/components/ui/Primitives";
 import { projects } from "@/data/projects";
@@ -38,6 +39,7 @@ export function ProjectShowcase() {
             node: <ProjectPanel project={project} reverse={index % 2 === 1} />,
           }))}
         />
+        <TankCellPanel />
       </div>
     </section>
   );

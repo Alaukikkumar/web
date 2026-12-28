@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { tankCell } from "@/components/projects/tank-cell/content";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: `${site.url}${tankCell.path}`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/resume/`, lastModified, changeFrequency: "yearly", priority: 0.5 },
   ];
 }
